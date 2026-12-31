@@ -1,0 +1,44 @@
+@font-face{font-family:Tiro;src:url(/fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:Tiro;src:url(/fonts/tiro-bangla-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2013-2019}
+:root{--ink:#841c2a;--red:#b5353a;--paper:#f7f5f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.85 Tiro,serif;color:var(--ink);background:var(--red) url(/assets/pattern.jpg);background-size:420px}
+body.locked{overflow:hidden;height:100vh}
+main{max-width:480px;margin:0 auto;padding:64px 14px 40px}
+img{max-width:100%;display:block}
+.sheet{position:relative;background:url(/assets/corner.png) left 10px top 10px/62px no-repeat,url(/assets/corner-tr.png) right 10px top 10px/62px no-repeat,url(/assets/corner-bl.png) left 10px bottom 10px/62px no-repeat,url(/assets/corner-br.png) right 10px bottom 10px/62px no-repeat var(--paper);padding:66px 26px;margin-bottom:18px;box-shadow:0 10px 30px #3a050c66}
+.bismillah{width:74%;margin:0 auto 28px}
+.letter p{margin-bottom:14px}
+strong{font-weight:400;font-size:1.22em;white-space:nowrap}
+.palki{width:72%;margin:22px auto 0}
+h2 img{width:82%;margin:0 auto 24px}
+.emblem{width:118px;margin:0 auto 14px}
+dl{margin:0 0 34px}
+dl:last-child{margin-bottom:0}
+dl div{display:grid;grid-template-columns:4.4em 1fr}
+dt::after{content:":";float:right;margin-right:8px}
+.name{font-size:1.25em}
+.name dt,.name dd{line-height:1.8}
+.name{grid-template-columns:3.4em 1fr!important}
+.center{text-align:center}
+.big{font-size:1.35em}
+.btn{display:inline-block;margin-top:14px;padding:8px 22px;border:1px solid var(--ink);border-radius:40px;color:var(--ink);text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper)}
+.flower{width:84px;margin:0 auto 16px}
+.hosts p{margin-bottom:22px}
+.calls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.originals{background:var(--paper);padding:22px;text-align:center}
+.originals a{display:block;margin-top:14px}
+.originals img{margin:0 auto;width:100%}
+h3{font-weight:400}
+#music{position:fixed;top:12px;right:12px;z-index:6;font:15px Tiro,serif;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:30px;padding:6px 14px;cursor:pointer}
+#cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--red) url(/assets/pattern.jpg);background-size:420px;transition:opacity .8s,visibility .8s}
+#cover.gone{opacity:0;visibility:hidden}
+#open{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:18px}
+#open img{height:min(72vh,660px);width:auto;max-width:86vw;object-fit:contain;box-shadow:0 18px 50px #2b0308aa;transition:transform .8s}
+#cover.gone img{transform:scale(1.15)}
+#open span{font:20px Tiro,serif;background:var(--paper);color:var(--ink);padding:8px 30px;border-radius:40px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.js .sheet,.js .originals{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.js .sheet.in,.js .originals.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
